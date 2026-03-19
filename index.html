@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hope Against Cancer — Lovesh Kumar Parmar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #c0392b;
+    --crimson-dark: #96281b;
+    --crimson-light: #e74c3c;
+    --gold: #d4a843;
+    --gold-light: #f0c96e;
+    --cream: #fdf8f2;
+    --charcoal: #1a1a1a;
+    --slate: #2c3e50;
+    --muted: #7f8c8d;
+    --white: #ffffff;
+    --section-bg: #f9f3ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(26,26,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,168,67,0.2);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .nav-logo .ribbon {
+    width: 36px; height: 36px;
+    background: var(--crimson);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: white;
+  }
+  .nav-logo-text { color: white; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .nav-logo-sub { color: var(--gold); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; display: block; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--crimson); color: white; border: none; padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--crimson-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 50%, #0d0d0d 100%);
+    display: flex; align-items: center; position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-accent {
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,57,43,0.25) 0%, transparent 70%);
+  }
+  .hero-accent2 {
+    position: absolute; left: -50px; bottom: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 60px; max-width: 760px; animation: fadeUp 1s ease both; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before { content:''; width: 40px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 900;
+    color: white; line-height: 1.05; margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--crimson-light); }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65); line-height: 1.75;
+    max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--crimson); color: white; border: none;
+    padding: 16px 36px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.5px; transition: all 0.25s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--crimson-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,57,43,0.4); }
+  .btn-outline {
+    background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3);
+    padding: 16px 36px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.5px; transition: all 0.25s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute; bottom: 50px; right: 60px; z-index: 2;
+    display: flex; gap: 40px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); display: block; }
+  .hero-stat .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.5); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* ── QUOTE BANNER ── */
+  .quote-banner {
+    background: var(--crimson);
+    padding: 60px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .quote-banner::before {
+    content: '"'; position: absolute; left: 40px; top: -20px;
+    font-family: 'Playfair Display', serif; font-size: 16rem;
+    color: rgba(255,255,255,0.06); line-height: 1;
+  }
+  .quote-banner blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.4rem); font-style: italic;
+    color: white; line-height: 1.5; max-width: 900px; margin: 0 auto 20px;
+    position: relative; z-index: 1;
+  }
+  .quote-banner cite {
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    color: rgba(255,255,255,0.7); letter-spacing: 1.5px;
+    text-transform: uppercase; font-style: normal;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 60px; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--crimson); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::after { content:''; flex: 1; height: 1px; background: var(--crimson); opacity: 0.3; max-width: 60px; }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    color: var(--charcoal); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-lead { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 600px; margin-bottom: 50px; }
+
+  /* ── AWARENESS CARDS ── */
+  .awareness-section { background: var(--section-bg); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; }
+  .awareness-card {
+    background: white; padding: 40px; position: relative; overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .awareness-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+  .awareness-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--crimson);
+  }
+  .card-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+  .awareness-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 12px; color: var(--charcoal); }
+  .awareness-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+  .card-tag {
+    display: inline-block; margin-top: 20px;
+    background: #fdf0ee; color: var(--crimson); font-size: 0.7rem;
+    padding: 4px 12px; letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* ── ARTICLE CAROUSEL ── */
+  .articles-section { background: var(--charcoal); padding: 100px 60px; }
+  .articles-section .section-eyebrow { color: var(--gold); }
+  .articles-section .section-eyebrow::after { background: var(--gold); }
+  .articles-section h2.section-title { color: white; }
+  .articles-section .section-lead { color: rgba(255,255,255,0.5); }
+
+  .carousel-wrapper { position: relative; }
+  .carousel-track {
+    display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; padding-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .article-card {
+    min-width: 360px; background: #252525; border: 1px solid rgba(255,255,255,0.07);
+    scroll-snap-align: start; cursor: pointer; transition: all 0.3s ease;
+    flex-shrink: 0; position: relative; overflow: hidden;
+  }
+  .article-card:hover { border-color: var(--crimson); transform: translateY(-4px); }
+  .article-card-img {
+    height: 200px; background: linear-gradient(135deg, #96281b, #c0392b);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .article-card-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.5));
+  }
+  .article-card-body { padding: 28px; }
+  .article-tag {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; display: block;
+  }
+  .article-card h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.15rem; line-height: 1.4; margin-bottom: 12px; }
+  .article-card p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+  .article-card-footer {
+    padding: 16px 28px; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .read-more { color: var(--crimson-light); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+  .carousel-controls { display: flex; gap: 12px; margin-top: 32px; }
+  .carousel-btn {
+    width: 48px; height: 48px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15); color: white;
+    font-size: 1.2rem; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .carousel-btn:hover { background: var(--crimson); border-color: var(--crimson); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--cream); max-width: 760px; width: 100%;
+    max-height: 90vh; overflow-y: auto; position: relative;
+    animation: modalIn 0.35s ease;
+  }
+  .modal-header {
+    background: var(--crimson); padding: 40px 48px 32px;
+    position: sticky; top: 0; z-index: 1;
+  }
+  .modal-header .article-tag { color: var(--gold-light); font-size: 0.65rem; letter-spacing: 2px; margin-bottom: 10px; }
+  .modal-header h2 { font-family: 'Playfair Display', serif; color: white; font-size: 1.8rem; line-height: 1.3; }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(255,255,255,0.15); border: none; color: white;
+    width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.3); }
+  .modal-body { padding: 48px; }
+  .modal-body .byline { color: var(--muted); font-size: 0.85rem; margin-bottom: 28px; display: flex; align-items: center; gap: 8px; }
+  .modal-body .byline::before { content: '—'; color: var(--crimson); }
+  .modal-body p { font-size: 1rem; line-height: 1.9; color: #333; margin-bottom: 20px; }
+  .modal-body h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin: 32px 0 12px; color: var(--charcoal); }
+  .modal-pullquote {
+    border-left: 4px solid var(--crimson); padding: 20px 28px;
+    background: #fdf0ee; margin: 32px 0; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic; color: var(--crimson-dark); line-height: 1.5;
+  }
+
+  /* ── TYPES OF CANCER ── */
+  .types-section { background: white; }
+  .types-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .type-card {
+    border: 1px solid #ebebeb; padding: 32px 24px; text-align: center;
+    transition: all 0.3s ease; position: relative;
+  }
+  .type-card:hover { border-color: var(--crimson); }
+  .type-card:hover .type-icon { background: var(--crimson); color: white; }
+  .type-icon {
+    width: 64px; height: 64px; background: #fdf0ee; color: var(--crimson);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin: 0 auto 16px; transition: all 0.3s;
+  }
+  .type-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 8px; }
+  .type-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── STATS SECTION ── */
+  .stats-section {
+    background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 100%);
+    text-align: center;
+  }
+  .stats-section h2 { color: white; }
+  .stats-section .section-eyebrow { color: var(--gold-light); justify-content: center; }
+  .stats-section .section-eyebrow::after { display: none; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 60px; }
+  .stat-item { }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: white; font-weight: 900; display: block; line-height: 1; }
+  .stat-desc { font-size: 0.85rem; color: rgba(255,255,255,0.65); margin-top: 8px; line-height: 1.5; }
+
+  /* ── SYMPTOMS ── */
+  .symptoms-section { background: var(--section-bg); }
+  .symptoms-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .symptoms-visual {
+    background: linear-gradient(135deg, #1a0a0a 0%, #2d1a1a 100%);
+    padding: 50px; text-align: center; position: relative; overflow: hidden;
+  }
+  .symptoms-visual::before {
+    content: '⚠'; position: absolute; font-size: 15rem; opacity: 0.04;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .symptoms-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 8px; }
+  .symptoms-visual p { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 30px; }
+  .symptom-list { list-style: none; text-align: left; }
+  .symptom-list li {
+    color: white; font-size: 0.9rem; padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .symptom-list li::before { content: '●'; color: var(--crimson-light); flex-shrink: 0; margin-top: 2px; }
+  .symptoms-text h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 16px; }
+  .symptoms-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+  .symptoms-text .warning-box {
+    background: #fdf0ee; border-left: 4px solid var(--crimson);
+    padding: 20px 24px; margin-top: 24px;
+  }
+  .symptoms-text .warning-box p { color: var(--crimson-dark); font-weight: 600; margin: 0; }
+
+  /* ── PREVENTION ── */
+  .prevention-section { background: white; }
+  .prevention-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border: 1px solid #ebebeb; }
+  .prevention-step {
+    padding: 40px; border-right: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb;
+    position: relative;
+  }
+  .prevention-step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900;
+    color: #f0eae4; line-height: 1; margin-bottom: 16px;
+  }
+  .prevention-step h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 10px; }
+  .prevention-step p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--charcoal); color: white;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .contact-left h2 { color: white; }
+  .contact-left .section-eyebrow { color: var(--gold); }
+  .contact-left p { color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 32px; font-size: 0.95rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-icon {
+    width: 44px; height: 44px; background: rgba(192,57,43,0.2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .contact-item .label { font-size: 0.7rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .contact-item .value { color: white; font-size: 1rem; }
+  .contact-right {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    padding: 48px;
+  }
+  .contact-right h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 28px; color: white; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: white; padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--crimson); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--charcoal); }
+  .form-submit {
+    width: 100%; background: var(--crimson); color: white; border: none;
+    padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    font-weight: 600; cursor: pointer; letter-spacing: 0.5px; transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--crimson-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111; padding: 60px; color: rgba(255,255,255,0.4);
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
+    border-top: 1px solid rgba(212,168,67,0.15);
+  }
+  .footer-brand .nav-logo-text { font-size: 1.3rem; display: block; margin-bottom: 8px; }
+  .footer-brand .nav-logo-sub { font-size: 0.7rem; }
+  .footer-brand p { font-size: 0.85rem; margin-top: 16px; line-height: 1.8; }
+  .footer-col h4 { color: white; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom { background: #0a0a0a; padding: 20px 60px; color: rgba(255,255,255,0.25); font-size: 0.78rem; display: flex; justify-content: space-between; }
+  .footer-ribbon { display: inline-block; margin-right: 8px; color: var(--crimson); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RIBBON / AWARENESS ── */
+  .awareness-ribbon { display: inline-block; position: relative; }
+  .awareness-ribbon::after {
+    content: '🎗️'; font-size: 1.2rem; margin-left: 8px;
+  }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { display: none; }
+    .symptoms-wrapper { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; gap: 40px; }
+    footer { grid-template-columns: 1fr; gap: 40px; padding: 40px 24px; }
+    .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 8px; }
+    .article-card { min-width: 300px; }
+    .quote-banner { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="ribbon">🎗</div>
+    <div>
+      <span class="nav-logo-text">Hope Against Cancer</span>
+      <span class="nav-logo-sub">Awareness • Detection • Hope</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#awareness">Awareness</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#symptoms">Symptoms</a></li>
+    <li><a href="#prevention">Prevention</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Help</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-accent2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Cancer Awareness Initiative</div>
+    <h1>Early Detection<br><em>Saves Lives.</em><br>Every Time.</h1>
+    <p class="hero-sub">Cancer is not a death sentence when caught in time. Knowledge, screening, and timely action are the most powerful medicines we have. Be informed. Be screened. Live fully.</p>
+    <div class="hero-btns">
+      <a href="#awareness" class="btn-primary">Learn the Signs</a>
+      <a href="#articles" class="btn-outline">Read Our Articles</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">90%</span><span class="lbl">Survival rate<br>if caught early</span></div>
+    <div class="hero-stat"><span class="num">1.4M</span><span class="lbl">New cases<br>in India / year</span></div>
+    <div class="hero-stat"><span class="num">5+</span><span class="lbl">Cancers<br>preventable</span></div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<div class="quote-banner">
+  <blockquote>"Cancer is now curable — when caught in time, treated with courage, and faced with the right information."</blockquote>
+  <cite>— Lovesh Kumar Parmar, All India Radio</cite>
+</div>
+
+<!-- AWARENESS SECTION -->
+<section class="awareness-section" id="about">
+  <div class="section-eyebrow">What You Need to Know</div>
+  <h2 class="section-title">Understanding Cancer<br>Starts With Awareness</h2>
+  <p class="section-lead">Cancer affects millions of Indian families. Yet, the majority of cases go undetected until it's too late — not because of lack of medicine, but lack of awareness.</p>
+  <div class="cards-grid fade-in" id="awareness">
+    <div class="awareness-card">
+      <span class="card-icon">🔬</span>
+      <h3>What Is Cancer?</h3>
+      <p>Cancer occurs when abnormal cells in the body grow uncontrollably. There are over 100 types of cancer, each requiring different treatment approaches and detection methods.</p>
+      <span class="card-tag">Foundation</span>
+    </div>
+    <div class="awareness-card">
+      <span class="card-icon">🧪</span>
+      <h3>Why Early Detection Matters</h3>
+      <p>When cancer is detected in Stage I or II, survival rates can exceed 90%. The same disease, found in Stage IV, may offer less than a 20% chance of survival. Screening is the bridge.</p>
+      <span class="card-tag">Detection</span>
+    </div>
+    <div class="awareness-card">
+      <span class="card-icon">💉</span>
+      <h3>Vaccines Can Prevent Cancer</h3>
+      <p>The HPV vaccine prevents cervical cancer. The Hepatitis B vaccine reduces liver cancer risk. Vaccinations are among the most powerful cancer-prevention tools available today.</p>
+      <span class="card-tag">Prevention</span>
+    </div>
+    <div class="awareness-card">
+      <span class="card-icon">🏥</span>
+      <h3>Treatment Has Evolved</h3>
+      <p>From targeted therapy to immunotherapy, modern cancer treatment is more precise and effective than ever. Access to good care, even in smaller cities, is growing rapidly in India.</p>
+      <span class="card-tag">Treatment</span>
+    </div>
+    <div class="awareness-card">
+      <span class="card-icon">🗣️</span>
+      <h3>Breaking the Stigma</h3>
+      <p>In India, silence around cancer symptoms — driven by shame, denial, or fear — costs lives. Speaking openly about symptoms is not weakness; it is the first act of survival.</p>
+      <span class="card-tag">Awareness</span>
+    </div>
+    <div class="awareness-card">
+      <span class="card-icon">👨‍👩‍👧</span>
+      <h3>Families Heal Together</h3>
+      <p>When one member faces cancer, the whole family is affected. Emotional support, shared responsibilities, and open conversations are as vital as any medical intervention.</p>
+      <span class="card-tag">Support</span>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES OF CANCER -->
+<section class="types-section">
+  <div class="section-eyebrow">Common Cancers in India</div>
+  <h2 class="section-title">Know the Types That<br>Matter Most Here</h2>
+  <p class="section-lead">These are the cancers with the highest incidence among Indian men and women. Each is detectable — most are preventable.</p>
+  <div class="types-grid fade-in">
+    <div class="type-card">
+      <div class="type-icon">🫁</div>
+      <h3>Lung Cancer</h3>
+      <p>Strongly linked to smoking and air pollution. The most common cancer globally by incidence.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🍼</div>
+      <h3>Breast Cancer</h3>
+      <p>Most common cancer in Indian women. Monthly self-exams and annual mammograms save lives.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🔴</div>
+      <h3>Cervical Cancer</h3>
+      <p>Second most common in Indian women. Preventable with HPV vaccine and regular screening.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🫀</div>
+      <h3>Oral Cancer</h3>
+      <p>India has one of the world's highest rates — driven by tobacco chewing and paan use.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🫃</div>
+      <h3>Colorectal Cancer</h3>
+      <p>Rising in urban India. Diet, lifestyle changes and colonoscopy screening are key defences.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🧠</div>
+      <h3>Blood Cancers</h3>
+      <p>Leukemia, lymphoma and myeloma — affecting all age groups, including children. Highly treatable when caught early.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="section-eyebrow">India's Cancer Reality</div>
+  <h2 class="section-title" style="color:white;">The Numbers<br>We Cannot Ignore</h2>
+  <div class="stats-grid fade-in">
+    <div class="stat-item">
+      <span class="stat-num">1.4M+</span>
+      <div class="stat-desc">New cancer cases diagnosed in India every year</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">9.16L</span>
+      <div class="stat-desc">Cancer deaths annually — many of which were preventable</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">1.9%</span>
+      <div class="stat-desc">Indian women aged 30–65 who have ever been screened for cervical cancer</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">70%</span>
+      <div class="stat-desc">Cases in India are diagnosed at Stage III or IV — when survival is hardest</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES CAROUSEL -->
+<section class="articles-section" id="articles">
+  <div class="section-eyebrow">Featured Reading</div>
+  <h2 class="section-title" style="color:white;">Stories That<br>Deserve to Be Read</h2>
+  <p class="section-lead">Articles and insights that could save a life — yours, or someone you love.</p>
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- ARTICLE 1 — THE MAIN ARTICLE -->
+      <div class="article-card" onclick="openModal('article1')">
+        <div class="article-card-img">🎗️</div>
+        <div class="article-card-body">
+          <span class="article-tag">Cervical Cancer · Women's Health</span>
+          <h3>Why India Loses Women to a Cancer That Screening Can Catch Early</h3>
+          <p>Cultural shame, denial, and delayed diagnosis are costing Indian women their lives — even though cervical cancer is largely preventable.</p>
+        </div>
+        <div class="article-card-footer">
+          <span class="read-more">Read Full Article →</span>
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);">Dr. Vikram Sahane</span>
+        </div>
+      </div>
+
+      <!-- ARTICLE 2 -->
+      <div class="article-card" onclick="openModal('article2')">
+        <div class="article-card-img" style="background: linear-gradient(135deg, #1a3a6b, #2c5f9e);">🫁</div>
+        <div class="article-card-body">
+          <span class="article-tag">Lung Cancer · Prevention</span>
+          <h3>The Silent Killer: Recognising Lung Cancer Before It's Too Late</h3>
+          <p>Lung cancer has no early symptoms — by the time most people notice something, it has often spread. Here's what you should know.</p>
+        </div>
+        <div class="article-card-footer">
+          <span class="read-more">Read Full Article →</span>
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);">Cancer Awareness Team</span>
+        </div>
+      </div>
+
+      <!-- ARTICLE 3 -->
+      <div class="article-card" onclick="openModal('article3')">
+        <div class="article-card-img" style="background: linear-gradient(135deg, #5a1a6b, #9e2c8e);">🍼</div>
+        <div class="article-card-body">
+          <span class="article-tag">Breast Cancer · Detection</span>
+          <h3>Every Woman's Guide to Breast Cancer: Self-Exam to Screening</h3>
+          <p>Monthly self-examinations, annual check-ups, and a simple conversation with your doctor can dramatically change outcomes.</p>
+        </div>
+        <div class="article-card-footer">
+          <span class="read-more">Read Full Article →</span>
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);">Cancer Awareness Team</span>
+        </div>
+      </div>
+
+      <!-- ARTICLE 4 -->
+      <div class="article-card" onclick="openModal('article4')">
+        <div class="article-card-img" style="background: linear-gradient(135deg, #1a4a1a, #2e7d2e);">🥦</div>
+        <div class="article-card-body">
+          <span class="article-tag">Lifestyle · Prevention</span>
+          <h3>10 Evidence-Based Ways to Reduce Your Cancer Risk Starting Today</h3>
+          <p>From diet and exercise to sun protection and stress — simple daily choices that compound into powerful cancer prevention.</p>
+        </div>
+        <div class="article-card-footer">
+          <span class="read-more">Read Full Article →</span>
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);">Cancer Awareness Team</span>
+        </div>
+      </div>
+
+      <!-- ARTICLE 5 -->
+      <div class="article-card" onclick="openModal('article5')">
+        <div class="article-card-img" style="background: linear-gradient(135deg, #6b4a1a, #c07830);">🫀</div>
+        <div class="article-card-body">
+          <span class="article-tag">Oral Cancer · India</span>
+          <h3>India's Oral Cancer Epidemic: The Price of Paan and Tobacco</h3>
+          <p>India accounts for one-third of global oral cancer deaths. The cause is known. The solution is in our hands.</p>
+        </div>
+        <div class="article-card-footer">
+          <span class="read-more">Read Full Article →</span>
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);">Cancer Awareness Team</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn" onclick="scrollCarousel(-1)">←</button>
+      <button class="carousel-btn" id="nextBtn" onclick="scrollCarousel(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOMS -->
+<section class="symptoms-section" id="symptoms">
+  <div class="symptoms-wrapper fade-in">
+    <div class="symptoms-visual">
+      <h3>Warning Signs</h3>
+      <p>Don't ignore what your body is telling you</p>
+      <ul class="symptom-list">
+        <li>Unexplained or sudden weight loss</li>
+        <li>Unusual lump or swelling anywhere</li>
+        <li>Persistent cough or hoarseness</li>
+        <li>Change in bowel or bladder habits</li>
+        <li>Unusual bleeding or discharge</li>
+        <li>Sores that don't heal within 3 weeks</li>
+        <li>Difficulty swallowing or indigestion</li>
+        <li>Skin changes: moles, colour, texture</li>
+        <li>Persistent pain without clear cause</li>
+        <li>Extreme fatigue that doesn't improve with rest</li>
+      </ul>
+    </div>
+    <div class="symptoms-text">
+      <div class="section-eyebrow">Know Your Body</div>
+      <h3>These Symptoms Demand Attention — Not Silence</h3>
+      <p>In India, an enduring cultural norm teaches people — especially women — to minimise their pain, push through symptoms, and delay care until it becomes unbearable. This silence is not strength. It is danger.</p>
+      <p>Cancer's most treatable stages are often its quietest. You may feel perfectly normal. That is why routine screening is not optional — it is essential.</p>
+      <p>If you or a loved one experiences any of the listed symptoms for more than two weeks, please consult a doctor. Do not self-diagnose. Do not delay.</p>
+      <div class="warning-box">
+        <p>⚠️ Early stage cancer often has NO symptoms. Routine screening is your only defence against a silent disease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVENTION -->
+<section class="prevention-section" id="prevention">
+  <div class="section-eyebrow">Take Action</div>
+  <h2 class="section-title">Prevention: The Steps<br>Everyone Can Take</h2>
+  <p class="section-lead">Up to 40% of cancers are preventable with the right lifestyle choices. Here is your roadmap.</p>
+  <div class="prevention-steps fade-in">
+    <div class="prevention-step">
+      <div class="step-num">01</div>
+      <h3>Get Screened Regularly</h3>
+      <p>Schedule age-appropriate cancer screenings. For women 30–65: cervical screening every 5 years. For adults 40+: annual blood work, oral exam, and colonoscopy if recommended.</p>
+    </div>
+    <div class="prevention-step">
+      <div class="step-num">02</div>
+      <h3>Quit Tobacco — All Forms</h3>
+      <p>Tobacco — smoked, chewed, or sniffed — is the leading cause of preventable cancer in India. Oral, lung, and throat cancers are directly linked. Quitting at any age reduces risk.</p>
+    </div>
+    <div class="prevention-step">
+      <div class="step-num">03</div>
+      <h3>Vaccinate</h3>
+      <p>HPV vaccine for girls (and boys) aged 9–14 prevents cervical cancer. Hepatitis B vaccination prevents liver cancer. Ask your doctor about the schedule today.</p>
+    </div>
+    <div class="prevention-step">
+      <div class="step-num">04</div>
+      <h3>Eat Well, Move More</h3>
+      <p>A diet rich in vegetables, fruits, and whole grains — combined with 150+ minutes of activity per week — significantly lowers risk of colorectal, breast, and other cancers.</p>
+    </div>
+    <div class="prevention-step">
+      <div class="step-num">05</div>
+      <h3>Limit Alcohol</h3>
+      <p>Alcohol is a known carcinogen linked to mouth, throat, breast, and liver cancer. The less you drink, the lower your risk. Even moderate reduction helps.</p>
+    </div>
+    <div class="prevention-step">
+      <div class="step-num">06</div>
+      <h3>Talk About It</h3>
+      <p>Normalise cancer conversations at home. Ask your family members about screenings. Share articles. Remove stigma. Awareness is prevention — it starts with a single conversation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="section-eyebrow" style="color:var(--gold)">Reach Out</div>
+    <h2 class="section-title">Questions? Concerns?<br>We're Here.</h2>
+    <p>Whether you need guidance about symptoms, want to learn more about screenings, or simply need someone to talk to — reach out. No question is too small when it comes to your health.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">👤</div>
+        <div>
+          <span class="label">Initiative by</span>
+          <span class="value">Lovesh Kumar Parmar</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📻</div>
+        <div>
+          <span class="label">Organisation</span>
+          <span class="value">All India Radio</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <span class="label">Contact Number</span>
+          <span class="value"><a href="tel:9820938644" style="color:white;text-decoration:none;">9820938644</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3>Send a Message</h3>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="e.g. Priya Sharma">
+    </div>
+    <div class="form-group">
+      <label>Contact Number</label>
+      <input type="tel" placeholder="Your phone number">
+    </div>
+    <div class="form-group">
+      <label>I need help with</label>
+      <select>
+        <option>Screening information</option>
+        <option>Understanding symptoms</option>
+        <option>Finding a cancer hospital</option>
+        <option>Emotional support</option>
+        <option>Vaccination queries</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Your Message</label>
+      <textarea placeholder="Tell us what's on your mind…"></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(event)">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo-text" style="font-family:'Playfair Display',serif; color:white;">Hope Against Cancer</span>
+    <span class="nav-logo-sub" style="color:var(--gold);letter-spacing:2px;font-size:0.65rem;">Awareness • Detection • Hope</span>
+    <p>An initiative by Lovesh Kumar Parmar, All India Radio — dedicated to spreading life-saving cancer awareness across India.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#about">About Cancer</a></li>
+      <li><a href="#awareness">Awareness</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#symptoms">Symptoms</a></li>
+      <li><a href="#prevention">Prevention</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Resources</h4>
+    <ul>
+      <li><a href="https://www.tatacancercarefoundation.org" target="_blank">Tata Cancer Care Foundation</a></li>
+      <li><a href="https://www.tatatrusts.org/our-work/healthcare/cancer-care" target="_blank">Tata Trusts Cancer Care</a></li>
+      <li><a href="https://www.cancer.gov" target="_blank">National Cancer Institute</a></li>
+      <li><a href="https://www.who.int/health-topics/cancer" target="_blank">WHO — Cancer Info</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span><span class="footer-ribbon">🎗</span> Hope Against Cancer Initiative — Lovesh Kumar Parmar, All India Radio</span>
+  <span>
+    Awareness saves lives. Share this page. |
+    Website made by 
+    <a href="https://diveshshetty.in/" target="_blank" style="color:#d4a843;text-decoration:none;font-weight:600;">
+      Divesh Shetty
+    </a>
+  </span>
+</div>
+
+<!-- MODALS -->
+
+<!-- Modal 1: Cervical Cancer Article -->
+<div class="modal-overlay" id="modal-article1">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="article-tag">Cervical Cancer · Women's Health · India</span>
+      <h2>Why India Loses Women to a Cancer That Screening Can Catch Early</h2>
+      <button class="modal-close" onclick="closeModal('article1')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="byline">Dr. Vikram Sahane, Lead - Public Health, Tata Cancer Care Foundation</p>
+      <p>Cervical cancer presents a daunting challenge in India, despite being largely preventable. The root of the problem lies in the cultural shame and denial surrounding women's health issues, which leads to alarming delays in diagnosis. While vaccines and early detection methods exist, many eligible women still skip screenings.</p>
+      <p>Cervical cancer is one of the few cancers that can be largely prevented, and if caught early in its precancerous stage, treated effectively. The question then is not whether we can eliminate cervical cancer, but why we haven't. What kills isn't only late diagnosis, but the everyday calculus of shame, duty, and denial that delays care.</p>
+      <h3>The Private Math That Plays Out in Countless Indian Homes</h3>
+      <p>"Foul-smelling discharge? Postmenopausal bleeding? That's normal, isn't it? Maybe it'll settle in a day or two. And who will cook if I go to the clinic?" These are the calculations many women make in the privacy of their minds, negotiating with their own bodies and weighing their own pain against the needs of the family; almost always choosing the latter.</p>
+      <p>A lingering symptom is explained away as stress, "age catching up," or something that will heal on its own. Conversations stall at embarrassment, and more often than not, care gets postponed.</p>
+      <div class="modal-pullquote">Bleeding after sex, bleeding between periods or after menopause, pain during sex, new pelvic or lower-back pain, and foul vaginal discharge are all red flags that should prompt one to visit a clinician.</div>
+      <h3>The Real Missed Step Is Routine Screening</h3>
+      <p>Cervical cancer is among the most common cancers affecting Indian women, ranking second with 127,526 new cases reported in 2022. Early detection and vaccination change outcomes dramatically, yet most women are never screened even once. As per NFHS-5, only 1.9 percent of Indian women in the eligible age group (30 to 65 years) have ever undergone screening.</p>
+      <p>This isn't a rounding error; it's a gap we can close. In its early stages there are often no symptoms at all. Waiting to "feel something" is exactly how a preventable disease gains time. Routine screening is the strongest defence we have.</p>
+      <p>For women aged 30 to 65 years, the National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD) recommends cervical cancer screening once every five years, primarily using VIA (Visual Inspection with Acetic Acid) at Health & Wellness Centres or Primary Health Centres. Where facilities are available, Pap cytology every three years or HPV DNA testing every five years are good alternatives.</p>
+      <h3>Breaking the Delay Loop Is as Much Social as It Is Medical</h3>
+      <p>Many women, even when alarmed, hesitate to seek help — either because they are afraid of what a diagnosis might mean, or because they simply don't know that these could be early signs of something serious. This pattern follows a predictable psychological journey: First comes dismissal. Then denial. And finally, fear-fuelled silence.</p>
+      <p>One woman shared how her husband, upon hearing she might need tests for unexplained bleeding, urged her to return to her parents' home. Others worry about the financial implications, disruption of family duties, or being ridiculed by in-laws. Even in households with open communication, many feel awkward discussing such symptoms.</p>
+      <div class="modal-pullquote">"I'll handle dinner, you book the appointment" is not a slogan — it's a cancer-prevention strategy.</div>
+      <p>We need to make symptoms discussable at home. Normalise talking about prolonged periods, unusually heavy bleeding, foul-smelling discharge, or pain during sex. Treat them as prompts for action, not private burdens. Families need to share the task-load. When a woman seeks care, someone else must take on chores or childcare.</p>
+      <p>Cervical cancer is quiet at the beginning. But our response can't be. If you are in the eligible age group, treat screening like renewing an insurance policy: put it on the family calendar and go. With the right mix of vaccines, screening, and awareness, we can consign cervical cancer to the past.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Lung Cancer -->
+<div class="modal-overlay" id="modal-article2">
+  <div class="modal">
+    <div class="modal-header" style="background: linear-gradient(135deg, #1a3a6b, #2c5f9e);">
+      <span class="article-tag">Lung Cancer · Prevention · India</span>
+      <h2>The Silent Killer: Recognising Lung Cancer Before It's Too Late</h2>
+      <button class="modal-close" onclick="closeModal('article2')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="byline">Cancer Awareness Team</p>
+      <p>Lung cancer is the world's most common cancer by incidence and one of the deadliest. In India, it accounts for a significant proportion of cancer-related deaths among men, and its incidence among women is rising, even among non-smokers — a concerning and largely under-discussed trend.</p>
+      <h3>Why Lung Cancer Is Often Caught Late</h3>
+      <p>The lungs have no pain receptors. This means that even as a tumour grows, it may not cause discomfort for months or years. Symptoms like a persistent cough, breathlessness, or coughing up blood often appear only after the disease has spread beyond the lungs. By Stage III or IV, treatment options narrow significantly.</p>
+      <div class="modal-pullquote">A cough that lasts more than three weeks, especially with blood, is a red flag that must never be dismissed as a simple cold.</div>
+      <h3>Risk Factors Beyond Smoking</h3>
+      <p>While tobacco smoking is the primary cause, lung cancer also affects non-smokers exposed to secondhand smoke, indoor air pollution from cooking fires, occupational exposure to asbestos and chemicals, and radon gas. Urban air pollution — a growing crisis in Indian cities — is now classified as a Group 1 carcinogen by the WHO.</p>
+      <h3>What You Can Do</h3>
+      <p>High-risk individuals (smokers aged 50+ or those with occupational exposure) should ask their doctor about low-dose CT (LDCT) screening. Quitting tobacco at any age reduces risk. Improving indoor ventilation, wearing masks in heavily polluted environments, and reducing wood-burning indoors all contribute meaningfully to lung health.</p>
+      <p>Do not wait for symptoms. When it comes to lung cancer, waiting is the most dangerous thing you can do.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: Breast Cancer -->
+<div class="modal-overlay" id="modal-article3">
+  <div class="modal">
+    <div class="modal-header" style="background: linear-gradient(135deg, #5a1a6b, #9e2c8e);">
+      <span class="article-tag">Breast Cancer · Detection · Women's Health</span>
+      <h2>Every Woman's Guide to Breast Cancer: Self-Exam to Screening</h2>
+      <button class="modal-close" onclick="closeModal('article3')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="byline">Cancer Awareness Team</p>
+      <p>Breast cancer is the most common cancer among Indian women, overtaking cervical cancer in recent years. It now accounts for nearly 14% of all cancers in women. The encouraging news is that survival rates for breast cancer detected at Stage I are above 95%.</p>
+      <h3>The Monthly Self-Exam</h3>
+      <p>Every woman over the age of 20 should perform a monthly breast self-examination, ideally a week after her period ends when breast tissue is least tender. The goal is familiarity: knowing what is normal for your body so that changes are immediately apparent.</p>
+      <p>Look for: a new lump or thickening in the breast or armpit; changes in size, shape, or appearance; dimpling, puckering, or redness of the skin; nipple discharge (other than breast milk); or nipple inversion. If anything feels different, see a doctor within a week.</p>
+      <div class="modal-pullquote">Finding cancer early doesn't guarantee survival — but it dramatically improves the odds. Most Stage I breast cancer patients are alive and well 10 years after diagnosis.</div>
+      <h3>When to Get a Mammogram</h3>
+      <p>Indian doctors generally recommend annual mammograms starting at age 40, or earlier if you have a family history of breast or ovarian cancer. If you carry BRCA gene mutations, earlier and more frequent screening is advised. Discuss your personal risk profile with your gynaecologist.</p>
+      <h3>Removing the Embarrassment</h3>
+      <p>In many Indian households, women delay seeking care out of embarrassment, fear of burdening the family, or worry about what a diagnosis might mean for their marriage or role at home. These are understandable emotions — but they cannot be allowed to determine outcomes. Breast cancer caught early is among the most treatable of all cancers.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4: Lifestyle -->
+<div class="modal-overlay" id="modal-article4">
+  <div class="modal">
+    <div class="modal-header" style="background: linear-gradient(135deg, #1a4a1a, #2e7d2e);">
+      <span class="article-tag">Lifestyle · Prevention · Evidence-Based</span>
+      <h2>10 Evidence-Based Ways to Reduce Your Cancer Risk Starting Today</h2>
+      <button class="modal-close" onclick="closeModal('article4')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="byline">Cancer Awareness Team</p>
+      <p>While no lifestyle change can guarantee cancer prevention, research consistently shows that up to 40% of cancer cases are preventable through known modifiable risk factors. Here are ten actions supported by strong scientific evidence:</p>
+      <div class="modal-pullquote">Prevention is not a single dramatic act. It's a series of small, daily choices that compound into lasting protection over a lifetime.</div>
+      <h3>1. Stop All Forms of Tobacco</h3><p>Tobacco causes at least 15 types of cancer. There is no "safe" level of tobacco use.</p>
+      <h3>2. Achieve a Healthy Body Weight</h3><p>Obesity is linked to 13 types of cancer. Even a 5–10% weight reduction meaningfully lowers risk.</p>
+      <h3>3. Exercise Regularly</h3><p>150 minutes of moderate or 75 minutes of vigorous exercise per week reduces cancer risk.</p>
+      <h3>4. Eat More Plants</h3><p>High-fibre diets with vegetables, fruits, and whole grains protect against colorectal, breast, and oesophageal cancers.</p>
+      <h3>5. Reduce Processed and Red Meat</h3><p>Limit processed meats (sausages, ham) entirely, and red meat to under 500g per week.</p>
+      <h3>6. Limit or Avoid Alcohol</h3><p>Alcohol causes at least 7 types of cancer. Even one drink per day increases risk of breast and mouth cancer.</p>
+      <h3>7. Protect Your Skin from UV</h3><p>Apply SPF 30+ sunscreen daily. Seek shade between 10am and 4pm. Never use tanning beds.</p>
+      <h3>8. Vaccinate</h3><p>HPV and Hepatitis B vaccines prevent cancer directly. Ensure your family is up-to-date.</p>
+      <h3>9. Know Your Family History</h3><p>Certain cancers (breast, ovarian, colorectal) have hereditary components. Knowing your history allows for earlier, targeted screening.</p>
+      <h3>10. Attend All Recommended Screenings</h3><p>Cervical smears, mammograms, colonoscopies, and skin checks: book them, attend them, and encourage others to do the same.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: Oral Cancer -->
+<div class="modal-overlay" id="modal-article5">
+  <div class="modal">
+    <div class="modal-header" style="background: linear-gradient(135deg, #6b4a1a, #c07830);">
+      <span class="article-tag">Oral Cancer · India · Tobacco</span>
+      <h2>India's Oral Cancer Epidemic: The Price of Paan and Tobacco</h2>
+      <button class="modal-close" onclick="closeModal('article5')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="byline">Cancer Awareness Team</p>
+      <p>India accounts for approximately one-third of all oral cancer deaths globally — a statistic as devastating as it is preventable. The cause is clear: the widespread cultural acceptance of tobacco chewing, paan masala, gutkha, and betel nut use.</p>
+      <h3>Why Oral Cancer Thrives in India</h3>
+      <p>Oral cancer — cancer of the mouth, tongue, gums, lips, and throat — is the most common cancer in Indian men. Unlike many cancers, its primary cause is a habit, not genetics or environmental chance. Tobacco in any form, combined with betel nut (supari) and slaked lime (chuna), creates a potent carcinogenic environment inside the mouth.</p>
+      <div class="modal-pullquote">The mouth is visible. Oral cancer is detectable. And yet, it is one of the deadliest cancers in India — because it is caught too late, too often.</div>
+      <h3>Warning Signs in the Mouth</h3>
+      <p>An oral cancer check can be done in minutes: look for white or red patches inside the mouth that don't heal, sores that bleed easily and persist beyond 3 weeks, a lump or thickening in the cheek or tongue, difficulty moving the jaw or tongue, or persistent numbness. These signs are often dismissed as "ulcers from the heat" — a potentially fatal mistake.</p>
+      <h3>What Dentists and Doctors Can Do</h3>
+      <p>A simple visual examination during any routine dental visit can detect precancerous lesions. Most dental visits in India do not include this step. Encouraging your dentist to perform an oral cancer screening takes 2 minutes and could save your life.</p>
+      <h3>The Social Challenge</h3>
+      <p>Paan and gutkha are social rituals in many Indian communities — shared at weddings, offered as hospitality, consumed from childhood. Changing this requires not just public health messaging, but community leaders, religious figures, and families to collectively de-normalise the habit. This is possible. It has been done with tobacco smoking. It can be done again.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Modal functions
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // Carousel
+  function scrollCarousel(dir) {
+    const track = document.getElementById('carouselTrack');
+    track.scrollBy({ left: dir * 384, behavior: 'smooth' });
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.padding = window.scrollY > 50 ? '12px 60px' : '18px 60px';
+  });
+
+  // Form submission
+  function handleSubmit(e) {
+    e.preventDefault && e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Message Sent';
+    btn.style.background = '#27ae60';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
